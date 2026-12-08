@@ -109,7 +109,7 @@ terraform {
   required_providers {
     uzc = {
       source  = "telecom-cloud-uzcloud/uzcloud"
-      version = ">= 1.2.0"
+      version = "~> 1.2"
     }
   }
 }
@@ -131,6 +131,14 @@ bo'yicha raqamlangan holda joylashgan.
 > Agar avval muammosiz qo'llanilgan konfiguratsiya `401 Unauthorized` xatosi bilan
 > ishlamay qolsa, avval UzCloud portalidan tokenni qayta chiqaring, so'ng konfiguratsiya
 > yoki provayderning o'zidagi xatoni qidiring.
+
+### Versiyalar va lock-fayl
+
+Provayder versiyalarini `~>` orqali cheklang (yuqoridagi misoldagidek), `.terraform.lock.hcl`
+faylini commit qiling va yangilanishni ongli ravishda bajaring: CHANGELOG'ni o'qib bo'lgach
+`terraform init -upgrade`, CI'da avtomatik emas. Bu Terraform'ning o'ziga va boshqa
+provayderlarga ham tegishli. Ushbu provayder relizlari UzCloud kaliti
+`638E5816C260DD6A11CB0AF3857CAE03E4F0851C` bilan imzolangan. Batafsil: [Versions and the Lock File](docs/index.md#versions-and-the-lock-file).
 
 ### Autentifikatsiya
 

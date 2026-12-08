@@ -109,7 +109,7 @@ terraform {
   required_providers {
     uzc = {
       source  = "telecom-cloud-uzcloud/uzcloud"
-      version = ">= 1.2.0"
+      version = "~> 1.2"
     }
   }
 }
@@ -129,6 +129,14 @@ provider "uzc" {
 > конфигурация, которая раньше применялась без проблем, начала падать с `401 Unauthorized`,
 > сначала перевыпустите токен в портале UzCloud, и только потом ищите ошибку в конфигурации
 > или в самом провайдере.
+
+### Версии и lock-файл
+
+Ограничивайте версии провайдеров через `~>` (как в примере выше), коммитьте
+`.terraform.lock.hcl` и обновляйтесь осознанно: `terraform init -upgrade` после чтения
+CHANGELOG, а не автоматически в CI. Это касается и самого Terraform, и других провайдеров.
+Релизы этого провайдера подписаны ключом UzCloud `638E5816C260DD6A11CB0AF3857CAE03E4F0851C`. Подробнее в разделе
+[Versions and the Lock File](docs/index.md#versions-and-the-lock-file).
 
 ### Аутентификация
 

@@ -109,7 +109,7 @@ terraform {
   required_providers {
     uzc = {
       source  = "telecom-cloud-uzcloud/uzcloud"
-      version = ">= 1.2.0"
+      version = "~> 1.2"
     }
   }
 }
@@ -129,6 +129,14 @@ project stack, a Kubernetes cluster, and more) live under
 > UzCloud API tokens always carry an `expires_at` and will eventually stop working. If a
 > configuration that used to apply cleanly starts failing with `401 Unauthorized`, reissue
 > the token from the UzCloud portal before assuming a configuration or provider bug.
+
+### Versions and the lock file
+
+Constrain provider versions with `~>` (as above), commit `.terraform.lock.hcl`, and upgrade
+on purpose with `terraform init -upgrade` after reading the changelog, not automatically in
+CI. The same applies to Terraform itself and to other providers. Releases of this provider
+are signed with the UzCloud key `638E5816C260DD6A11CB0AF3857CAE03E4F0851C`. See
+[Versions and the Lock File](docs/index.md#versions-and-the-lock-file) for details.
 
 ### Authentication
 

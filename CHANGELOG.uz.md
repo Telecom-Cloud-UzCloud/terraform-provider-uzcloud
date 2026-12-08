@@ -2,6 +2,12 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## Unreleased
+
+##### ESLATMALAR:
+
+* docs: «Versions and the Lock File» bo'limi versiyalarni `~>` orqali cheklash, `.terraform.lock.hcl`ni commit qilish va ongli ravishda yangilashni tavsiya qiladi; misollar `~> 1.2` dan foydalanadi
+
 ## 1.2.3 (2026-yil 27-noyabr)
 
 ##### ESLATMALAR:

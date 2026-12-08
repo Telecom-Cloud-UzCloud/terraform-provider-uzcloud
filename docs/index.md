@@ -16,7 +16,7 @@ terraform {
   required_providers {
     uzc = {
       source  = "telecom-cloud-uzcloud/uzcloud"
-      version = ">= 1.2.0"
+      version = "~> 1.2"
     }
   }
 }
@@ -49,6 +49,30 @@ More complete, runnable scenarios (a full stack with networking, storage,
 and a load balancer, among others) live under
 [`examples/`](https://github.com/Telecom-Cloud-UzCloud/terraform-provider-uzcloud/tree/main/examples)
 in the provider's repository, numbered roughly in order of complexity.
+
+## Versions and the Lock File
+
+Infrastructure code should change only when you decide it does. For this
+provider, and for Terraform and every other provider you use:
+
+- **Constrain versions.** `version = "~> 1.2"` accepts fixes and new
+  features within 1.x but never a new major version; set `required_version`
+  for Terraform itself as well.
+- **Commit `.terraform.lock.hcl`.** It records the exact provider versions
+  and their checksums, and `terraform init` checks every download against
+  it. If you run Terraform on more than one platform (for example macOS
+  laptops and Linux CI), record checksums for all of them:
+  `terraform providers lock -platform=darwin_arm64 -platform=linux_amd64`.
+- **Upgrade on purpose.** Run `terraform init -upgrade` when you choose to
+  upgrade, read the changelog, and review `terraform plan` before applying.
+  Do not upgrade automatically in CI.
+- **Check a new release before adopting it.** It should have a matching tag,
+  changelog and announcement from its publisher. A valid signature alone is
+  not enough if a publisher's signing keys have been compromised.
+
+UzCloud provider releases are built by UzCloud and signed with the UzCloud
+key `638E5816C260DD6A11CB0AF3857CAE03E4F0851C`; Terraform verifies this
+signature on install.
 
 ## Authentication
 
@@ -123,7 +147,7 @@ terraform {
   required_providers {
     uzc = {
       source  = "telecom-cloud-uzcloud/uzcloud"
-      version = ">= 1.2.0"
+      version = "~> 1.2"
     }
   }
 }

@@ -2,6 +2,12 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## Unreleased
+
+##### ЗАМЕТКИ:
+
+* docs: раздел «Versions and the Lock File» советует ограничивать версии через `~>`, коммитить `.terraform.lock.hcl` и обновляться осознанно; примеры используют `~> 1.2`
+
 ## 1.2.3 (27 ноября 2026)
 
 ##### ЗАМЕТКИ:
