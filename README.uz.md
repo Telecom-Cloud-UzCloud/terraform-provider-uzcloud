@@ -51,6 +51,7 @@ Provayderning Terraform Registry manzili: `telecom-cloud-uzcloud/uzcloud`.
 * [uzc_vpn_gateway](docs/resources/vpn_gateway.md) - VPC uchun site-to-site VPN shlyuzi;
 * [uzc_vpn_user](docs/resources/vpn_user.md) - masofaviy kirish VPN foydalanuvchisi;
 * [uzc_vpn_customer_gateway](docs/resources/vpn_customer_gateway.md) - site-to-site VPN mijoz shlyuzi;
+* [uzc_vpn_connection](docs/resources/vpn_connection.md) - VPC shlyuzi va mijoz shlyuzi o'rtasidagi site-to-site VPN ulanishi;
 * [uzc_dns_domain](docs/resources/dns_domain.md) - DNS-domen (hozircha mavjud emas: ishlab chiqilmoqda);
 * [uzc_dns_record](docs/resources/dns_record.md) - domendagi DNS-yozuv (hozircha mavjud emas: ishlab chiqilmoqda);
 
@@ -247,6 +248,7 @@ TF_ACC=1 go test ./internal/provider -run 'TestAccBlockStorage' -v -timeout 90m
 | `TestAccDataSources_*` | argumentsiz barcha datasource'lar, tariflar, slug bo'yicha qidiruv | loyiha |
 | `TestAccSSHKey_basic`, `TestAccProject_basic` | yaratish, import, nomini o'zgartirish | loyiha |
 | `TestAccNetwork_*`, `TestAccVPC_*` | izolyatsiyalangan tarmoq, yangi tarmoqdagi VM, VPC, ACL ro'yxati, qoidasi va statik marshruti bilan VPC quyi tarmog'i | loyiha; ixtiyoriy `UZC_TEST_NETWORK_PLAN`, `UZC_TEST_VPC_PLAN` |
+| `TestAccVPNGateway_basic`, `TestAccVPNConnection_twoRegions` | VPN shlyuzi; ikki mintaqadagi VPC'lar orasidagi tunnel | `UZC_TEST_VPN=1`; ixtiyoriy `UZC_TEST_REGION_2` (`fergana`), `UZC_TEST_VPC_PLAN_2` (`vpc-3`), `UZC_TEST_TEMPLATE_2` (`ubuntu-2404-1`), `UZC_TEST_PLAN_2` (`optimal-line-2-1`), `UZC_TEST_ROOT_DISK_PLAN_2` (`standard-6`) |
 | `TestAccVirtualMachine_lifecycle` | yaratish, import, to'xtatish va ishga tushirish | SSH-kalit |
 | `TestAccBlockStorage_*` | ulash, uzish, qayta ulash, bir nechta qo'shimcha disk, yaratishda ulash | SSH-kalit |
 | `TestAccObjectStorage_basic` | obyektli xotirani yaratish, import, o'lchamini joyida o'zgartirish | loyiha |

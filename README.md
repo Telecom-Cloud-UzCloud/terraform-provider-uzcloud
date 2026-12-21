@@ -51,6 +51,7 @@ The provider's Terraform Registry source address is `telecom-cloud-uzcloud/uzclo
 * [uzc_vpn_gateway](docs/resources/vpn_gateway.md) - site-to-site VPN gateway on a VPC;
 * [uzc_vpn_user](docs/resources/vpn_user.md) - remote access VPN user;
 * [uzc_vpn_customer_gateway](docs/resources/vpn_customer_gateway.md) - site-to-site VPN customer gateway;
+* [uzc_vpn_connection](docs/resources/vpn_connection.md) - site-to-site VPN connection between a VPN gateway and a customer gateway;
 * [uzc_dns_domain](docs/resources/dns_domain.md) - DNS domain (not available yet: in development);
 * [uzc_dns_record](docs/resources/dns_record.md) - DNS record on a domain (not available yet: in development);
 
@@ -245,6 +246,7 @@ TF_ACC=1 go test ./internal/provider -run 'TestAccBlockStorage' -v -timeout 90m
 | `TestAccDataSources_*` | every argument-free data source, plans, single-item lookups | project |
 | `TestAccSSHKey_basic`, `TestAccProject_basic` | create, import, rename | project |
 | `TestAccNetwork_*`, `TestAccVPC_*` | isolated network, VM in a new network, VPC, VPC tier with an ACL list, rule and static route | project; optional `UZC_TEST_NETWORK_PLAN`, `UZC_TEST_VPC_PLAN` |
+| `TestAccVPNGateway_basic`, `TestAccVPNConnection_twoRegions` | VPN gateway; a tunnel between VPCs in two regions | `UZC_TEST_VPN=1`; optional `UZC_TEST_REGION_2` (`fergana`), `UZC_TEST_VPC_PLAN_2` (`vpc-3`), `UZC_TEST_TEMPLATE_2` (`ubuntu-2404-1`), `UZC_TEST_PLAN_2` (`optimal-line-2-1`), `UZC_TEST_ROOT_DISK_PLAN_2` (`standard-6`) |
 | `TestAccVirtualMachine_lifecycle` | create, import, stop and start | SSH key |
 | `TestAccBlockStorage_*` | attach, detach, re-attach, several extra disks, attach on creation | SSH key |
 | `TestAccObjectStorage_basic` | object storage create, import, in-place resize | project |

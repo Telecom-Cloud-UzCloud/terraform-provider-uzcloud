@@ -51,6 +51,7 @@ Registry-адрес провайдера: `telecom-cloud-uzcloud/uzcloud`.
 * [uzc_vpn_gateway](docs/resources/vpn_gateway.md) - шлюз site-to-site VPN на VPC;
 * [uzc_vpn_user](docs/resources/vpn_user.md) - пользователь VPN удалённого доступа;
 * [uzc_vpn_customer_gateway](docs/resources/vpn_customer_gateway.md) - клиентский шлюз site-to-site VPN;
+* [uzc_vpn_connection](docs/resources/vpn_connection.md) - site-to-site VPN-соединение между шлюзом VPC и клиентским шлюзом;
 * [uzc_dns_domain](docs/resources/dns_domain.md) - DNS-домен (пока недоступно: в разработке);
 * [uzc_dns_record](docs/resources/dns_record.md) - DNS-запись в домене (пока недоступно: в разработке);
 
@@ -244,6 +245,7 @@ TF_ACC=1 go test ./internal/provider -run 'TestAccBlockStorage' -v -timeout 90m
 | `TestAccDataSources_*` | все датасорсы без аргументов, тарифы, поиск по slug | проект |
 | `TestAccSSHKey_basic`, `TestAccProject_basic` | создание, импорт, переименование | проект |
 | `TestAccNetwork_*`, `TestAccVPC_*` | изолированная сеть, VM в новой сети, VPC, подсеть VPC со списком ACL, правилом и статическим маршрутом | проект; опционально `UZC_TEST_NETWORK_PLAN`, `UZC_TEST_VPC_PLAN` |
+| `TestAccVPNGateway_basic`, `TestAccVPNConnection_twoRegions` | VPN-шлюз; туннель между VPC в двух регионах | `UZC_TEST_VPN=1`; опционально `UZC_TEST_REGION_2` (`fergana`), `UZC_TEST_VPC_PLAN_2` (`vpc-3`), `UZC_TEST_TEMPLATE_2` (`ubuntu-2404-1`), `UZC_TEST_PLAN_2` (`optimal-line-2-1`), `UZC_TEST_ROOT_DISK_PLAN_2` (`standard-6`) |
 | `TestAccVirtualMachine_lifecycle` | создание, импорт, остановка и запуск | SSH-ключ |
 | `TestAccBlockStorage_*` | подключение, отключение, повторное подключение, несколько дополнительных дисков, подключение при создании | SSH-ключ |
 | `TestAccObjectStorage_basic` | создание объектного хранилища, импорт, изменение размера на месте | проект |

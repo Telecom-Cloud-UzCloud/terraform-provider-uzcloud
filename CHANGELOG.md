@@ -2,7 +2,20 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
-## Unreleased
+## 1.3.0 (December 21, 2026)
+
+##### FEATURES:
+
+* vpn: **New Resource:** `uzc_vpn_connection` connects the VPN gateway of a VPC to a customer gateway; its example links VPCs in two regions
+
+##### ENHANCEMENTS:
+
+* vpn: `uzc_vpn_gateway` has a `public_ip` attribute, the address to give to the other side of the tunnel
+
+##### BUG FIXES:
+
+* vpn: `uzc_vpn_gateway` waited for the created gateway until the timeout and failed; it now finds the gateway and reports its ID. If an earlier apply left a gateway on the VPC, the error names the ID to import it with
+* provider: IPsec pre-shared keys are masked in the `TF_LOG=DEBUG` log
 
 ##### NOTES:
 

@@ -36,12 +36,12 @@ resource "uzc_vpn_customer_gateway" "example" {
 
 ### Required
 
-- `cidr_list` (String) Allowed CIDR ranges for VPN traffic.
+- `cidr_list` (String) Networks behind the remote gateway, comma-separated.
 - `esp_encryption` (String)
 - `esp_hash` (String)
 - `esp_lifetime` (Number) ESP session validity duration, in seconds.
 - `esp_pfs` (String) PFS group used for ESP.
-- `gateway` (String) The gateway IP through which VPN traffic is routed.
+- `gateway` (String) Public IP address of the remote VPN gateway. When the remote side is another UzCloud VPC, the `public_ip` of its uzc_vpn_gateway.
 - `ike_dh` (String) Diffie-Hellman group for IKE negotiations.
 - `ike_encryption` (String)
 - `ike_hash` (String)

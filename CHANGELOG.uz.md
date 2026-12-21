@@ -2,7 +2,20 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
-## Unreleased
+## 1.3.0 (2026-yil 21-dekabr)
+
+##### YANGI IMKONIYATLAR:
+
+* vpn: **Yangi resurs:** `uzc_vpn_connection` VPC'ning VPN shlyuzini mijoz shlyuzi bilan ulaydi; misolda ikki mintaqadagi VPC'lar bog'langan
+
+##### YAXSHILANISHLAR:
+
+* vpn: `uzc_vpn_gateway`da `public_ip` atributi paydo bo'ldi — tunnelning boshqa tomonida ko'rsatiladigan manzil
+
+##### TUZATISHLAR:
+
+* vpn: `uzc_vpn_gateway` yaratilgan shlyuzni vaqt tugaguncha kutib, xato bilan yakunlanardi; endi u shlyuzni topadi va ID'sini yozadi. Agar oldingi apply VPC'da shlyuz qoldirgan bo'lsa, xato import uchun ID'ni ko'rsatadi
+* provider: IPsec kalitlari (PSK) `TF_LOG=DEBUG` logida yashiriladi
 
 ##### ESLATMALAR:
 

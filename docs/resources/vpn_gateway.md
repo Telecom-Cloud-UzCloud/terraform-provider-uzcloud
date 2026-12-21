@@ -3,12 +3,12 @@
 page_title: "uzc_vpn_gateway Resource - UzCloud"
 subcategory: ""
 description: |-
-  Creates a VPN gateway on a UzCloud VPC (POST /vpcs/{vpc}/vpn-gateways, which the spec documents as taking no parameters). The resource ID is "{vpc}/{gateway_id}".
+  Creates the site-to-site VPN gateway of a UzCloud VPC (POST /vpcs/{vpc}/vpn-gateways). A VPC has at most one. Connect it to a remote site with uzc_vpn_customer_gateway and uzc_vpn_connection. The resource ID is "{vpc}/{gateway_id}".
 ---
 
 # uzc_vpn_gateway (Resource)
 
-Creates a VPN gateway on a UzCloud VPC (POST /vpcs/{vpc}/vpn-gateways, which the spec documents as taking no parameters). The resource ID is "{vpc}/{gateway_id}".
+Creates the site-to-site VPN gateway of a UzCloud VPC (POST /vpcs/{vpc}/vpn-gateways). A VPC has at most one. Connect it to a remote site with uzc_vpn_customer_gateway and uzc_vpn_connection. The resource ID is "{vpc}/{gateway_id}".
 
 ## Example Usage
 
@@ -29,6 +29,7 @@ resource "uzc_vpn_gateway" "example" {
 
 - `gateway_id` (String) Server-assigned gateway id.
 - `id` (String) "{vpc}/{gateway_id}". Used for import.
+- `public_ip` (String) Public IP address of the gateway: the `gateway` of the uzc_vpn_customer_gateway on the other side of the tunnel.
 
 ## Import
 
