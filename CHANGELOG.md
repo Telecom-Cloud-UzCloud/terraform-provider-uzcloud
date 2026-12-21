@@ -2,6 +2,18 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## 1.3.1 (December 21, 2026)
+
+##### ENHANCEMENTS:
+
+* network: `uzc_static_nat` and `uzc_port_forwarding_rule` have a `network` attribute, the VPC tier of the virtual machine; it is found automatically when unset
+
+##### BUG FIXES:
+
+* network: on an address of a VPC, `uzc_static_nat` failed with "The network field is required" and `uzc_port_forwarding_rule` with "Network is required for VPC IP addresses"; the tier of the virtual machine is now sent
+* network: `uzc_port_forwarding_rule` and `uzc_firewall_rule` waited for the created rule until the timeout and failed; they now find the rule and report its ID. If the address already has such a rule, for example from an earlier apply, the error names the ID to import it with
+* network: an imported `uzc_firewall_rule` without `destination_cidr_list` was planned for recreation
+
 ## 1.3.0 (December 21, 2026)
 
 ##### FEATURES:

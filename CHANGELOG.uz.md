@@ -2,6 +2,18 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## 1.3.1 (2026-yil 21-dekabr)
+
+##### YAXSHILANISHLAR:
+
+* network: `uzc_static_nat` va `uzc_port_forwarding_rule`da `network` atributi paydo bo'ldi — virtual mashina joylashgan VPC quyi tarmog'i (tier); ko'rsatilmasa, u avtomatik aniqlanadi
+
+##### TUZATISHLAR:
+
+* network: VPC IP-manzilida `uzc_static_nat` «The network field is required», `uzc_port_forwarding_rule` esa «Network is required for VPC IP addresses» xatosi bilan yakunlanardi; endi virtual mashinaning quyi tarmog'i yuboriladi
+* network: `uzc_port_forwarding_rule` va `uzc_firewall_rule` yaratilgan qoidani vaqt tugaguncha kutib, xato bilan yakunlanardi; endi ular qoidani topadi va ID'sini yozadi. Agar manzilda bunday qoida allaqachon bo'lsa, masalan oldingi apply'dan, xato import uchun ID'ni ko'rsatadi
+* network: `destination_cidr_list`siz import qilingan `uzc_firewall_rule` qayta yaratishga rejalashtirilardi
+
 ## 1.3.0 (2026-yil 21-dekabr)
 
 ##### YANGI IMKONIYATLAR:

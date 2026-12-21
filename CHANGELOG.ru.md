@@ -2,6 +2,18 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## 1.3.1 (21 декабря 2026)
+
+##### УЛУЧШЕНИЯ:
+
+* network: у `uzc_static_nat` и `uzc_port_forwarding_rule` появился атрибут `network` — подсеть (tier) VPC, в которой находится виртуальная машина; если его не указать, она определяется автоматически
+
+##### ИСПРАВЛЕНИЯ:
+
+* network: для IP-адреса VPC `uzc_static_nat` завершался ошибкой «The network field is required», а `uzc_port_forwarding_rule` — «Network is required for VPC IP addresses»; теперь подсеть виртуальной машины передаётся
+* network: `uzc_port_forwarding_rule` и `uzc_firewall_rule` ждали созданное правило до тайм-аута и завершались ошибкой; теперь они находят правило и записывают его ID. Если такое правило на адресе уже есть, например после предыдущего apply, ошибка подсказывает ID для импорта
+* network: импортированный `uzc_firewall_rule` без `destination_cidr_list` планировался к пересозданию
+
 ## 1.3.0 (21 декабря 2026)
 
 ##### НОВОЕ:
