@@ -31,6 +31,8 @@ Provayderning Terraform Registry manzili: `telecom-cloud-uzcloud/uzcloud`.
 * [uzc_blockstorage_snapshot_revert](docs/resources/blockstorage_snapshot_revert.md) - blokli diskni snapshotga qaytaradi;
 * [uzc_blockstorage_backup](docs/resources/blockstorage_backup.md) - blokli disk uchun davriy zaxira nusxalash jadvali;
 * [uzc_object_storage](docs/resources/object_storage.md) - S3 bilan mos obyektli xotira (Ceph);
+* [uzc_object_storage_bucket](docs/resources/object_storage_bucket.md) - obyektli xotira bucketi: versiyalash, object lock va ommaviy kirish;
+* [uzc_object_storage_key](docs/resources/object_storage_key.md) - obyektli xotiraning S3 kirish kaliti;
 
 **Tarmoq**
 

@@ -2,6 +2,17 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## 1.4.0 (2026-yil 22-dekabr)
+
+##### YANGI IMKONIYATLAR:
+
+* object storage: **Yangi resurs:** `uzc_object_storage_bucket` obyektli xotira bucketlarini boshqaradi: versiyalash, object lock va ommaviy kirish
+* object storage: **Yangi resurs:** `uzc_object_storage_key` S3 kirish kalitini yaratadi; UzCloud uning secret qismini faqat bir marta ko'rsatgani uchun Terraform uni state'da saqlaydi. Bucket misolida fayl shunday kalit bilan `hashicorp/aws` provayderi orqali yuklanadi
+
+##### YAXSHILANISHLAR:
+
+* provider: obyektli xotira kirish kalitlari `TF_LOG=DEBUG` logida yashiriladi
+
 ## 1.3.1 (2026-yil 21-dekabr)
 
 ##### YAXSHILANISHLAR:

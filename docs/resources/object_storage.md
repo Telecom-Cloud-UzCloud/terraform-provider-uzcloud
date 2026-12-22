@@ -3,12 +3,12 @@
 page_title: "uzc_object_storage Resource - UzCloud"
 subcategory: ""
 description: |-
-  Manages a UzCloud S3-compatible object storage (Ceph). Buckets and access keys are not managed by this resource yet: create buckets in the UzCloud portal or with any S3 client against s3_endpoint. Deleting the resource cancels the service and destroys the stored data.
+  Manages a UzCloud S3-compatible object storage (Ceph). Manage its buckets with uzc_object_storage_bucket and its S3 access keys with uzc_object_storage_key. Deleting the resource cancels the service and destroys the stored data.
 ---
 
 # uzc_object_storage (Resource)
 
-Manages a UzCloud S3-compatible object storage (Ceph). Buckets and access keys are not managed by this resource yet: create buckets in the UzCloud portal or with any S3 client against `s3_endpoint`. Deleting the resource cancels the service and destroys the stored data.
+Manages a UzCloud S3-compatible object storage (Ceph). Manage its buckets with `uzc_object_storage_bucket` and its S3 access keys with `uzc_object_storage_key`. Deleting the resource cancels the service and destroys the stored data.
 
 ## Example Usage
 

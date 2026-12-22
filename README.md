@@ -31,6 +31,8 @@ The provider's Terraform Registry source address is `telecom-cloud-uzcloud/uzclo
 * [uzc_blockstorage_snapshot_revert](docs/resources/blockstorage_snapshot_revert.md) - reverts a block storage volume to a snapshot;
 * [uzc_blockstorage_backup](docs/resources/blockstorage_backup.md) - recurring backup schedule for a block storage volume;
 * [uzc_object_storage](docs/resources/object_storage.md) - S3-compatible object storage (Ceph);
+* [uzc_object_storage_bucket](docs/resources/object_storage_bucket.md) - bucket of an object storage, with versioning, object lock and public access;
+* [uzc_object_storage_key](docs/resources/object_storage_key.md) - S3 access key of an object storage;
 
 **Networking**
 

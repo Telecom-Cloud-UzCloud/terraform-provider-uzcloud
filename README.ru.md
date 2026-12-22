@@ -31,6 +31,8 @@ Registry-адрес провайдера: `telecom-cloud-uzcloud/uzcloud`.
 * [uzc_blockstorage_snapshot_revert](docs/resources/blockstorage_snapshot_revert.md) - откат блочного диска к снапшоту;
 * [uzc_blockstorage_backup](docs/resources/blockstorage_backup.md) - расписание регулярного резервного копирования блочного диска;
 * [uzc_object_storage](docs/resources/object_storage.md) - объектное хранилище, совместимое с S3 (Ceph);
+* [uzc_object_storage_bucket](docs/resources/object_storage_bucket.md) - бакет объектного хранилища: версионирование, object lock и публичный доступ;
+* [uzc_object_storage_key](docs/resources/object_storage_key.md) - S3-ключ доступа к объектному хранилищу;
 
 **Сеть**
 

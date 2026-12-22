@@ -2,6 +2,17 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## 1.4.0 (December 22, 2026)
+
+##### FEATURES:
+
+* object storage: **New Resource:** `uzc_object_storage_bucket` manages the buckets of an object storage: versioning, object lock and public access
+* object storage: **New Resource:** `uzc_object_storage_key` creates an S3 access key; Terraform keeps its secret in the state, as UzCloud shows it only once. The bucket example uploads a file with the `hashicorp/aws` provider using such a key
+
+##### ENHANCEMENTS:
+
+* provider: object storage access keys are masked in the `TF_LOG=DEBUG` log
+
 ## 1.3.1 (December 21, 2026)
 
 ##### ENHANCEMENTS:
