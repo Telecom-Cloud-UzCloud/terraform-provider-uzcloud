@@ -2,6 +2,27 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## 1.4.2 (23 декабря 2026)
+
+##### УЛУЧШЕНИЯ:
+
+* kubernetes: изменение `version` у `uzc_kubernetes_cluster` обновляет кластер на месте, как в консоли UzCloud. Если в регионе нет такой версии, ошибка перечисляет доступные
+* kubernetes: `master_plan` и `worker_plan` меняются на месте
+* kubernetes: в документации и примерах показано, как подключить провайдеры `kubernetes` и `helm` через `kubeconfig`
+
+##### ИСПРАВЛЕНИЯ:
+
+* kubernetes: после создания кластера `version` оставался пустым, и следующий план показывал изменение
+* kubernetes: смена тарифа теперь отправляет тот же запрос, что и консоль UzCloud, с тарифами управляющих и рабочих нод
+* kubernetes: `custom_plan.memory` указывается в ГБ, как ожидает UzCloud. Значение больше 512 отклоняется до apply, потому что это, скорее всего, МБ
+* kubernetes: `version`, записанная с «v» (`v1.36.0`), отклоняется до apply
+* kubernetes: `kubeconfig` перечитывается после изменения, потому что после обновления UzCloud выдаёт новый
+* kubernetes: изменение `blockstorage_plan` теперь пересоздаёт кластер
+
+##### ЗАМЕТКИ:
+
+* kubernetes: UzCloud создаёт ноды Kubernetes с SSH-ключом (`ssh_key`); `auth_method`, `username` и `password` больше не отправляются
+
 ## 1.4.1 (23 декабря 2026)
 
 ##### УЛУЧШЕНИЯ:

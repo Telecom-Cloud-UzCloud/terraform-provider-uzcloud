@@ -2,6 +2,27 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## 1.4.2 (2026-yil 23-dekabr)
+
+##### YAXSHILANISHLAR:
+
+* kubernetes: `uzc_kubernetes_cluster` da `version` o'zgartirilsa, klaster UzCloud konsolidagi kabi joyida yangilanadi. Mintaqada bunday versiya bo'lmasa, xato mavjud versiyalarni sanab beradi
+* kubernetes: `master_plan` va `worker_plan` joyida o'zgartiriladi
+* kubernetes: hujjatlar va misollarda `kubernetes` va `helm` provayderlarini `kubeconfig` orqali ulash ko'rsatilgan
+
+##### TUZATISHLAR:
+
+* kubernetes: klaster yaratilgandan keyin `version` bo'sh qolar va keyingi plan o'zgarish ko'rsatar edi
+* kubernetes: tarifni almashtirish endi UzCloud konsoli yuboradigan so'rovni, boshqaruv va ishchi nodalar tariflari bilan, yuboradi
+* kubernetes: `custom_plan.memory` UzCloud kutganidek GB da ko'rsatiladi. 512 dan katta qiymat apply dan oldin rad etiladi, chunki u katta ehtimol bilan MB da
+* kubernetes: "v" bilan yozilgan `version` (`v1.36.0`) apply dan oldin rad etiladi
+* kubernetes: o'zgarishdan keyin `kubeconfig` qayta o'qiladi, chunki yangilanishdan so'ng UzCloud yangisini beradi
+* kubernetes: `blockstorage_plan` o'zgartirilsa, endi klaster qayta yaratiladi
+
+##### ESLATMALAR:
+
+* kubernetes: UzCloud Kubernetes nodalarini SSH kalit (`ssh_key`) bilan yaratadi; `auth_method`, `username` va `password` endi yuborilmaydi
+
 ## 1.4.1 (2026-yil 23-dekabr)
 
 ##### YAXSHILANISHLAR:

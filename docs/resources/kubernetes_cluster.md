@@ -3,31 +3,27 @@
 page_title: "uzc_kubernetes_cluster Resource - UzCloud"
 subcategory: ""
 description: |-
-  Manages a UzCloud Kubernetes cluster. plan/custom_plan and billing_cycle are mutable via the change-plan endpoint; every other attribute forces recreation.
-  TODO(api): the spec documents no endpoint to retrieve a cluster's kubeconfig. Without it, a cluster created by this resource cannot be wired up to a Kubernetes or Helm provider within the same Terraform run; fetch the kubeconfig out of band (e.g. the UzCloud portal) until such an endpoint exists.
+  Manages a UzCloud Kubernetes cluster. Like the UzCloud console, Terraform upgrades version, changes master_plan, worker_plan, custom_plan and billing_cycle, and scales node_size in place; the other attributes force recreation. Plan slugs differ per region (e.g. k8s-master-default in Tashkent, k8s-master-default-1 in Fergana): list them with the uzc_plans data source and service "Kubernetes". kubeconfig and endpoint connect the kubernetes and helm providers to the cluster.
 ---
 
 # uzc_kubernetes_cluster (Resource)
 
-Manages a UzCloud Kubernetes cluster. `plan`/`custom_plan` and `billing_cycle` are mutable via the change-plan endpoint; every other attribute forces recreation.
-
-TODO(api): the spec documents no endpoint to retrieve a cluster's kubeconfig. Without it, a cluster created by this resource cannot be wired up to a Kubernetes or Helm provider within the same Terraform run; fetch the kubeconfig out of band (e.g. the UzCloud portal) until such an endpoint exists.
+Manages a UzCloud Kubernetes cluster. Like the UzCloud console, Terraform upgrades `version`, changes `master_plan`, `worker_plan`, `custom_plan` and `billing_cycle`, and scales `node_size` in place; the other attributes force recreation. Plan slugs differ per region (e.g. `k8s-master-default` in Tashkent, `k8s-master-default-1` in Fergana): list them with the `uzc_plans` data source and service "Kubernetes". `kubeconfig` and `endpoint` connect the `kubernetes` and `helm` providers to the cluster.
 
 ## Example Usage
 
 ```terraform
 resource "uzc_kubernetes_cluster" "example" {
   name              = "example-cluster"
-  version           = "1.36.0"
-  node_size         = 2 # scaled in place when changed
+  version           = "1.36.0" # upgraded in place when changed
+  node_size         = 2        # scaled in place when changed
   control_nodes     = 1
   cloud_provider    = "nimbo"
   billing_cycle     = "monthly"
-  master_plan       = "k8s-master-default"
-  worker_plan       = "k8s-start-worker-1"
-  blockstorage_plan = "standard-4"
+  master_plan       = "k8s-master-default" # Tashkent; "k8s-master-default-1" in Fergana
+  worker_plan       = "k8s-start-worker-1" # changed in place
+  blockstorage_plan = "standard-4"         # node disk, SSD 50 GB in Tashkent
   storage_category  = "ssd-storage"
-  auth_method       = "ssh-key"
   ssh_key           = uzc_ssh_key.example.slug
 }
 
@@ -52,33 +48,33 @@ provider "kubernetes" {
 - `control_nodes` (Number)
 - `name` (String)
 - `node_size` (Number) Number of worker nodes. Mutable: the cluster is scaled in place.
-- `version` (String) Kubernetes version, e.g. "v1.28.4".
+- `version` (String) Kubernetes version as UzCloud lists it, e.g. "1.36.0". Changing it upgrades the cluster in place; UzCloud decides which versions a cluster can be upgraded to.
 
 ### Optional
 
-- `auth_method` (String) "ssh-key" or "password".
+- `auth_method` (String) Only "ssh-key": UzCloud creates Kubernetes nodes with an SSH key.
 - `billing_cycle` (String) Billing cycle slug. Falls back to the provider's `billing_cycle` default when unset. Mutable: changing it calls change-plan.
-- `blockstorage_plan` (String) Block storage plan for the node disks, e.g. "standard-4" (see uzc_plans with service "Block Storage"). Changing it in place is not supported yet.
+- `blockstorage_plan` (String) Block storage plan for the node disks, e.g. "standard-4" (see uzc_plans with service "Block Storage"). Changing it forces recreation.
 - `cloud_provider` (String) Cloud provider slug. Falls back to the provider's `cloud_provider` default when unset.
 - `cloud_provider_setup` (String) Cloud provider setup slug the cluster is provisioned on, e.g. "cloudstack-tas1" (the console sends it; it is region.cloud_provider_setup.slug in API responses). Changing this forces recreation.
-- `custom_plan` (Attributes) Custom sizing, as an alternative to `plan`. Mutually exclusive with `plan`; exactly one must be set. Mutable: changing it calls change-plan. (see [below for nested schema](#nestedatt--custom_plan))
+- `custom_plan` (Attributes) Custom size of the worker nodes, as an alternative to `worker_plan`. Changing it is applied in place. (see [below for nested schema](#nestedatt--custom_plan))
 - `enable_ha` (Boolean) Whether to enable a highly-available control plane.
-- `master_plan` (String) Plan slug for the control-plane nodes, e.g. "k8s-master-default" (see uzc_plans with service "Kubernetes"). Changing it in place is not supported yet.
+- `master_plan` (String) Plan slug for the control-plane nodes, e.g. "k8s-master-default" (see uzc_plans with service "Kubernetes"; the slug differs per region). Changing it is applied in place.
 - `networks` (List of String) Network slugs to attach the cluster's nodes to.
-- `password` (String, Sensitive) OS login password, used when `auth_method` is "password".
+- `password` (String, Sensitive) Not used: UzCloud does not accept a login for Kubernetes nodes.
 - `plan` (String) Legacy single plan slug, used as the worker plan when `worker_plan` is unset. Prefer `master_plan` and `worker_plan`, which is what the UzCloud console sends. Mutable: changing it calls change-plan.
 - `project` (String) Project slug. Falls back to the provider's `project` default when unset.
 - `region` (String) Region slug. Falls back to the provider's `region` default when unset.
-- `ssh_key` (String) SSH key slug, used when `auth_method` is "ssh-key".
+- `ssh_key` (String) Slug of the SSH key for the nodes. UzCloud requires it. Changing this forces recreation.
 - `storage_category` (String)
-- `username` (String) OS login username, used when `auth_method` is "password".
-- `worker_plan` (String) Plan slug for the worker nodes, e.g. "k8s-start-worker-1". Exactly one of `worker_plan`, `plan` or `custom_plan` must be set. Changing it in place is not supported yet.
+- `username` (String) Not used: UzCloud does not accept a login for Kubernetes nodes.
+- `worker_plan` (String) Plan slug for the worker nodes, e.g. "k8s-start-worker-1". Exactly one of `worker_plan`, `plan` or `custom_plan` must be set. Changing it is applied in place.
 
 ### Read-Only
 
 - `endpoint` (String) URL of the cluster's Kubernetes API server.
 - `id` (String) Same value as `slug`. Used as the Terraform resource ID.
-- `kubeconfig` (String, Sensitive) Kubeconfig of the cluster, for the `kubernetes` and `helm` providers (e.g. through `yamldecode`). Null until UzCloud has provisioned the cluster.
+- `kubeconfig` (String, Sensitive) Kubeconfig of the cluster, for the `kubernetes` and `helm` providers (e.g. through `yamldecode`). Null until UzCloud has provisioned the cluster. UzCloud issues a new one when the cluster is changed, so it is known only after apply.
 - `slug` (String) Server-assigned slug, used for import.
 
 <a id="nestedatt--custom_plan"></a>
@@ -87,8 +83,8 @@ provider "kubernetes" {
 Required:
 
 - `cpu` (Number) vCPU count.
-- `memory` (Number) Memory, in MB.
-- `storage` (Number) Root disk size, in GB.
+- `memory` (Number) Memory, in GB (UzCloud accepts 1 to 512).
+- `storage` (Number) Disk size, in GB.
 
 ## Import
 
