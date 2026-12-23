@@ -2,6 +2,16 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## 1.4.1 (2026-yil 23-dekabr)
+
+##### YAXSHILANISHLAR:
+
+* object storage: `storage_category` tavsifida kategoriyalar nomlangan: Hot uchun `ssd-storage`, Cold uchun `hdd-storage`
+
+##### TUZATISHLAR:
+
+* provider: belgilangan vaqt ichida javob olinmagan so'rov endi qayta yuboriladi. Avval bitta sekin javob uzoq davom etadigan amalni, masalan Kubernetes klasterini yaratishni, to'xtatib qo'yishi mumkin edi
+
 ## 1.4.0 (2026-yil 22-dekabr)
 
 ##### YANGI IMKONIYATLAR:

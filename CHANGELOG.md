@@ -2,6 +2,16 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## 1.4.1 (December 23, 2026)
+
+##### ENHANCEMENTS:
+
+* object storage: the `storage_category` description names the categories: `ssd-storage` for Hot and `hdd-storage` for Cold
+
+##### BUG FIXES:
+
+* provider: a request that got no answer within the timeout is now sent again. Before, a single slow response could fail a long operation, such as creating a Kubernetes cluster
+
 ## 1.4.0 (December 22, 2026)
 
 ##### FEATURES:
