@@ -15,7 +15,7 @@ Manages a UzCloud S3-compatible object storage (Ceph). Manage its buckets with `
 ```terraform
 resource "uzc_object_storage" "example" {
   name             = "example-storage"
-  storage_category = "hdd-storage"
+  storage_category = "hdd-storage" # Cold; "ssd-storage" for Hot
   size_gb          = 20
 }
 
@@ -31,7 +31,7 @@ output "s3_endpoint" {
 
 - `name` (String) Name of the object storage. Changing this forces recreation, which destroys the stored data.
 - `size_gb` (Number) Size of the storage in GB. Changing it resizes the storage in place through UzCloud's resize action; it never recreates the storage.
-- `storage_category` (String) Storage category slug, e.g. "hdd-storage" (see the uzc_storage_categories data source). Changing this forces recreation.
+- `storage_category` (String) Storage category slug: "ssd-storage" for Hot or "hdd-storage" for Cold, as the UzCloud console names them (see the uzc_storage_categories data source). There is no default. Changing this forces recreation.
 
 ### Optional
 
