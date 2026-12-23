@@ -22,9 +22,10 @@ resource "uzc_kubernetes_cluster" "example" {
   billing_cycle     = "monthly"
   master_plan       = "k8s-master-default" # Tashkent; "k8s-master-default-1" in Fergana
   worker_plan       = "k8s-start-worker-1" # changed in place
-  blockstorage_plan = "standard-4"         # node disk, SSD 50 GB in Tashkent
+  node_disk_size_gb = 50
   storage_category  = "ssd-storage"
   ssh_key           = uzc_ssh_key.example.slug
+  enable_csi        = true # PersistentVolumeClaims get UzCloud block storage
 }
 
 # The kubeconfig can feed the kubernetes and helm providers in the same run
@@ -52,22 +53,24 @@ provider "kubernetes" {
 
 ### Optional
 
-- `auth_method` (String) Only "ssh-key": UzCloud creates Kubernetes nodes with an SSH key.
+- `auth_method` (String, Deprecated) Only "ssh-key": UzCloud creates Kubernetes nodes with an SSH key.
 - `billing_cycle` (String) Billing cycle slug. Falls back to the provider's `billing_cycle` default when unset. Mutable: changing it calls change-plan.
-- `blockstorage_plan` (String) Block storage plan for the node disks, e.g. "standard-4" (see uzc_plans with service "Block Storage"). Changing it forces recreation.
+- `blockstorage_plan` (String) Block storage plan for the node disks, e.g. "standard-4" (see uzc_plans with service "Block Storage"). Set this or `node_disk_size_gb`. Changing it forces recreation.
 - `cloud_provider` (String) Cloud provider slug. Falls back to the provider's `cloud_provider` default when unset.
 - `cloud_provider_setup` (String) Cloud provider setup slug the cluster is provisioned on, e.g. "cloudstack-tas1" (the console sends it; it is region.cloud_provider_setup.slug in API responses). Changing this forces recreation.
 - `custom_plan` (Attributes) Custom size of the worker nodes, as an alternative to `worker_plan`. Changing it is applied in place. (see [below for nested schema](#nestedatt--custom_plan))
+- `enable_csi` (Boolean) Install the CloudStack CSI driver, so PersistentVolumeClaims get UzCloud block storage. Defaults to false. Changing this forces recreation.
 - `enable_ha` (Boolean) Whether to enable a highly-available control plane.
 - `master_plan` (String) Plan slug for the control-plane nodes, e.g. "k8s-master-default" (see uzc_plans with service "Kubernetes"; the slug differs per region). Changing it is applied in place.
 - `networks` (List of String) Network slugs to attach the cluster's nodes to.
-- `password` (String, Sensitive) Not used: UzCloud does not accept a login for Kubernetes nodes.
+- `node_disk_size_gb` (Number) Size of each worker node's disk in GB, the way the UzCloud console sets it. Set this or `blockstorage_plan`. Changing it forces recreation.
+- `password` (String, Sensitive, Deprecated) Not used: UzCloud does not accept a login for Kubernetes nodes.
 - `plan` (String) Legacy single plan slug, used as the worker plan when `worker_plan` is unset. Prefer `master_plan` and `worker_plan`, which is what the UzCloud console sends. Mutable: changing it calls change-plan.
 - `project` (String) Project slug. Falls back to the provider's `project` default when unset.
 - `region` (String) Region slug. Falls back to the provider's `region` default when unset.
 - `ssh_key` (String) Slug of the SSH key for the nodes. UzCloud requires it. Changing this forces recreation.
 - `storage_category` (String)
-- `username` (String) Not used: UzCloud does not accept a login for Kubernetes nodes.
+- `username` (String, Deprecated) Not used: UzCloud does not accept a login for Kubernetes nodes.
 - `worker_plan` (String) Plan slug for the worker nodes, e.g. "k8s-start-worker-1". Exactly one of `worker_plan`, `plan` or `custom_plan` must be set. Changing it is applied in place.
 
 ### Read-Only

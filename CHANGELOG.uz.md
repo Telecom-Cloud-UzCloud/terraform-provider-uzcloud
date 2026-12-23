@@ -2,6 +2,21 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## 1.5.0 (2026-yil 23-dekabr)
+
+##### YANGI IMKONIYATLAR:
+
+* kubernetes: `uzc_kubernetes_cluster` dagi `enable_csi` CloudStack CSI drayverini o'rnatadi, shunda PersistentVolumeClaim'lar UzCloud blokli xotirasini oladi
+* kubernetes: `node_disk_size_gb` UzCloud konsolidagi kabi nodalar diskining hajmini belgilaydi. U yoki `blockstorage_plan` ko'rsatiladi
+
+##### YAXSHILANISHLAR:
+
+* kubernetes: `ssh_key` siz yoki `auth_method = "password"` bilan klaster apply dan oldin rad etiladi: UzCloud Kubernetes nodalarini SSH kalit bilan yaratadi
+
+##### ESKIRGAN:
+
+* kubernetes: `uzc_kubernetes_cluster` dagi `auth_method`, `username` va `password` eskirgan va keyingi asosiy versiyalardan birida olib tashlanadi; o'rniga `ssh_key` dan foydalaning
+
 ## 1.4.2 (2026-yil 23-dekabr)
 
 ##### YAXSHILANISHLAR:

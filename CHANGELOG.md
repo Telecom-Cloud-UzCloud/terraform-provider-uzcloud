@@ -2,6 +2,21 @@
 
 [🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇿 O'zbekcha](CHANGELOG.uz.md)
 
+## 1.5.0 (December 23, 2026)
+
+##### FEATURES:
+
+* kubernetes: `enable_csi` of `uzc_kubernetes_cluster` installs the CloudStack CSI driver, so PersistentVolumeClaims get UzCloud block storage
+* kubernetes: `node_disk_size_gb` sets the size of the node disk, as in the UzCloud console. Set it or `blockstorage_plan`
+
+##### ENHANCEMENTS:
+
+* kubernetes: a cluster without `ssh_key`, or with `auth_method = "password"`, is reported before apply: UzCloud creates Kubernetes nodes with an SSH key
+
+##### DEPRECATIONS:
+
+* kubernetes: `auth_method`, `username` and `password` of `uzc_kubernetes_cluster` are deprecated and will be removed in a future major version; set `ssh_key` instead
+
 ## 1.4.2 (December 23, 2026)
 
 ##### ENHANCEMENTS:
